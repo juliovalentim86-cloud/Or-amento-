@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orçamento Rápido - Pedreiro (PE)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f1f5f9;
+      color: #1e293b;
+      padding-bottom: 80px;
+    }
+
+    header {
+      background-color: #d97706;
+      color: #ffffff;
+      padding: 16px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .header-container {
+      max-width: 672px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .header-subtitle {
+      font-size: 0.78rem;
+      color: #fef3c7;
+      margin-top: 3px;
+    }
+
+    .btn-config {
+      background-color: #b45309;
+      color: #ffffff;
+      border: none;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-config:hover {
+      background-color: #92400e;
+    }
+
+    #configPanel {
+      background-color: #1e293b;
+      color: #ffffff;
+      padding: 16px;
+      display: none;
+    }
+
+    #configPanel.show {
+      display: block;
+    }
+
+    .config-container {
+      max-width: 672px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .config-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .config-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .config-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      display: block;
+      color: #e2e8f0;
+    }
+
+    .config-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .config-input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 6px;
+      border: none;
+      font-size: 0.9rem;
+      color: #0f172a;
+    }
+
+    .btn-save {
+      background-color: #10b981;
+      color: #ffffff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+
+    .config-hint {
+      font-size: 0.75rem;
+      color: #94a3b8;
+    }
+
+    /* Abas de Navegação */
+    .tabs-wrapper {
+      background-color: #ffffff;
+      border-bottom: 1px solid #cbd5e1;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .tabs-container {
+      max-width: 672px;
+      margin: 0 auto;
+      display: flex;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 14px 8px;
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #64748b;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      color: #d97706;
+      border-bottom-color: #d97706;
+      background-color: #fffbeb;
+    }
+
+    main {
+      max-width: 672px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .tab-content {
+      display: none;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .tab-content.active {
+      display: flex;
+    }
+
+    .card {
+      background-color: #ffffff;
+      padding: 16px;
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .card-voice {
+      border: 2px solid #fde68a;
+      text-align: center;
+      padding: 20px 16px;
+    }
+
+    .section-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #334155;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="tel"],
+    select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 1rem;
+      background-color: #ffffff;
+      color: #1e293b;
+    }
+
+    select.bg-light {
+      background-color: #f8fafc;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .field-label {
+      font-size: 0.75rem;
+      color: #64748b;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .voice-hint {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #475569;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .voice-example {
+      font-size: 0.75rem;
+      color: #94a3b8;
+      font-style: italic;
+      display: block;
+      margin-top: 4px;
+    }
+
+    .btn-mic {
+      width: 100%;
+      max-width: 320px;
+      padding: 16px 32px;
+      background-color: #d97706;
+      color: #ffffff;
+      border: none;
+      border-radius: 9999px;
+      font-size: 1.125rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(217, 119, 6, 0.3);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: background-color 0.2s;
+    }
+
+    .btn-mic:hover {
+      background-color: #b45309;
+    }
+
+    @keyframes pulse-ring {
+      0% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 14px rgba(220, 38, 38, 0); }
+      100% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+    }
+
+    .recording {
+      animation: pulse-ring 1.5s infinite;
+      background-color: #dc2626 !important;
+    }
+
+    #statusVoz {
+      margin-top: 12px;
+      font-size: 0.875rem;
+      color: #475569;
+      min-height: 22px;
+      font-weight: 500;
+    }
+
+    .btn-add {
+      width: 100%;
+      background-color: #1e293b;
+      color: #ffffff;
+      border: none;
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-add:hover {
+      background-color: #0f172a;
+    }
+
+    .items-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+
+    .items-header .section-title {
+      margin-bottom: 0;
+    }
+
+    .btn-clear {
+      background: none;
+      border: none;
+      color: #dc2626;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    #listaItens {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 0.875rem;
+      padding: 24px 0;
+    }
+
+    .item-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px;
+      background-color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .item-name {
+      font-weight: 700;
+      color: #1e293b;
+      font-size: 1rem;
+    }
+
+    .btn-remove {
+      background: none;
+      border: none;
+      color: #ef4444;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 0 6px;
+      cursor: pointer;
+    }
+
+    .item-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .item-input {
+      padding: 6px 8px !important;
+      font-size: 0.9rem !important;
+      font-weight: 600;
+    }
+
+    .item-subtotal-box {
+      text-align: right;
+    }
+
+    .item-subtotal {
+      font-weight: 700;
+      color: #047857;
+      font-size: 1rem;
+    }
+
+    .total-bar {
+      border-top: 1px solid #e2e8f0;
+      margin-top: 16px;
+      padding-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .total-label {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .total-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #059669;
+    }
+
+    .btn-whatsapp {
+      width: 100%;
+      background-color: #059669;
+      color: #ffffff;
+      border: none;
+      padding: 16px;
+      border-radius: 12px;
+      font-size: 1.125rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(5, 150, 105, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-whatsapp:hover {
+      background-color: #047857;
+    }
+
+    /* Estilos da Aba de Materiais */
+    .material-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .material-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+    }
+
+    .material-name {
+      font-weight: 700;
+      color: #1e293b;
+      font-size: 0.95rem;
+    }
+
+    .material-desc {
+      font-size: 0.75rem;
+      color: #64748b;
+    }
+
+    .material-qty {
+      font-weight: 800;
+      color: #d97706;
+      font-size: 1.05rem;
+      text-align: right;
+      white-space: nowrap;
+      margin-left: 12px;
+    }
+
+    .info-box {
+      background-color: #eff6ff;
+      border-left: 4px solid #3b82f6;
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      color: #1e40af;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-container">
+      <div>
+        <div class="header-title" id="headerProfissionalNome">🧱 Orçamento de Obra</div>
+        <div class="header-subtitle" id="headerProfissionalContato">Configure o nome e telefone do pedreiro ao lado →</div>
+      </div>
+      <button onclick="toggleConfig()" class="btn-config">⚙️ Meus Dados / IA</button>
+    </div>
+  </header>
+
+  <div id="configPanel">
+    <div class="config-container">
+      <div class="config-grid">
+        <div>
+          <label class="config-label" for="pedreiroNomeInput">Nome do Pedreiro / Empresa:</label>
+          <input id="pedreiroNomeInput" type="text" placeholder="Ex: José Silva - Pedreiro" class="config-input" />
+        </div>
+        <div>
+          <label class="config-label" for="pedreiroTelInput">Telefone / WhatsApp do Pedreiro:</label>
+          <input id="pedreiroTelInput" type="tel" placeholder="Ex: (81) 99999-9999" class="config-input" />
+        </div>
+      </div>
+
+      <div>
+        <label class="config-label" for="apiKeyInput">Chave da API Google Gemini (Opcional - Voz Inteligente):</label>
+        <input id="apiKeyInput" type="password" placeholder="Cole sua API Key aqui (AIzaSy...)" class="config-input" />
+      </div>
+
+      <div class="config-row">
+        <button onclick="salvarConfig()" class="btn-save">Salvar Configurações</button>
+      </div>
+      <div class="config-hint">Esses dados ficam salvos no aparelho e aparecem no topo do site e no WhatsApp.</div>
+    </div>
+  </div>
+
+  <!-- Navegação por Abas -->
+  <div class="tabs-wrapper">
+    <div class="tabs-container">
+      <button id="tabBtnOrcamento" class="tab-btn active" onclick="mudarAba('orcamento')">📋 Orçamento (Mão de Obra)</button>
+      <button id="tabBtnMateriais" class="tab-btn" onclick="mudarAba('materiais')">🧱 Lista de Materiais</button>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- ABA 1: ORÇAMENTO DE MÃO DE OBRA -->
+    <div id="tabOrcamento" class="tab-content active">
+
+      <section class="card">
+        <h2 class="section-title">Dados do Cliente</h2>
+        <div class="grid-2">
+          <input id="clienteNome" type="text" placeholder="Nome do Cliente" />
+          <input id="clienteLocal" type="text" placeholder="Endereço / Bairro / Cidade" />
+        </div>
+      </section>
+
+      <section class="card card-voice">
+        <div class="voice-hint">
+          Aperte o botão e fale os serviços:
+          <span class="voice-example">"Ex: 20 metros de chapisco, 15 metros de porcelanato a 70 reais e 2 diárias de ajudante"</span>
+        </div>
+
+        <button id="btnMic" onclick="alternarMicrofone()" class="btn-mic">
+          <span id="micIcon">🎤</span>
+          <span id="micText">Falar Serviços</span>
+        </button>
+
+        <div id="statusVoz"></div>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">✍️ Adicionar ou Escolher Serviço</h2>
+        <div class="input-group">
+          <select id="selectServicoBase" onchange="preencherServicoBase()" class="bg-light">
+            <option value="">-- Escolher serviço pronto da tabela (PE) --</option>
+          </select>
+
+          <input id="manualServico" type="text" placeholder="Nome do serviço (ex: Reboco interno)" />
+
+          <div class="grid-3">
+            <div>
+              <label class="field-label" for="manualQtd">Qtd.</label>
+              <input id="manualQtd" type="number" step="0.1" placeholder="20" />
+            </div>
+            <div>
+              <label class="field-label" for="manualUnidade">Unidade</label>
+              <select id="manualUnidade">
+                <option value="m²">m²</option>
+                <option value="m">m (linear)</option>
+                <option value="m³">m³</option>
+                <option value="un">un</option>
+                <option value="dia">dia</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="manualValor">Valor Unit. (R$)</label>
+              <input id="manualValor" type="number" step="0.50" placeholder="40,00" />
+            </div>
+          </div>
+
+          <button onclick="adicionarManual()" class="btn-add">+ Adicionar ao Orçamento</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="items-header">
+          <h2 class="section-title">Itens do Orçamento</h2>
+          <button onclick="limparTudo()" class="btn-clear">Limpar tudo</button>
+        </div>
+
+        <div id="listaItens">
+          <div class="empty-msg">Nenhum serviço adicionado ainda.</div>
+        </div>
+
+        <div class="total-bar">
+          <span class="total-label">TOTAL GERAL:</span>
+          <span id="valorTotal" class="total-value">R$ 0,00</span>
+        </div>
+      </section>
+
+      <button onclick="enviarWhatsApp()" class="btn-whatsapp">
+        📲 Enviar Orçamento no WhatsApp
+      </button>
+
+    </div>
+
+    <!-- ABA 2: CÁLCULO AUTOMÁTICO DE MATERIAIS -->
+    <div id="tabMateriais" class="tab-content">
+
+      <div class="info-box">
+        💡 Os materiais abaixo são calculados automaticamente com base nos serviços adicionados no orçamento (já incluindo margem de segurança de 10% de perda). Você também pode calcular uma medida avulsa abaixo.
+      </div>
+
+      <!-- Calculadora Avulsa de Material -->
+      <section class="card">
+        <h2 class="section-title">🧮 Simular Material Avulso</h2>
+        <div class="input-group">
+          <select id="calcTipoServico" class="bg-light">
+            <option value="alvenaria">Levante de Parede (Tijolo 8 furos)</option>
+            <option value="chapisco">Chapisco</option>
+            <option value="reboco">Reboco / Emboço</option>
+            <option value="contrapiso">Contrapiso (espessura média 4cm)</option>
+            <option value="piso">Assentamento de Piso / Porcelanato</option>
+            <option value="azulejo">Revestimento de Parede (Azulejo)</option>
+          </select>
+
+          <div class="grid-2">
+            <div>
+              <label class="field-label" for="calcMetragem">Metragem (m²)</label>
+              <input id="calcMetragem" type="number" step="0.5" placeholder="Ex: 30" />
+            </div>
+            <div style="display: flex; align-items: flex-end;">
+              <button onclick="calcularMaterialAvulso()" class="btn-add">Calcular Materiais</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="resultadoAvulso" style="margin-top: 14px;"></div>
+      </section>
+
+      <!-- Lista Consolidada do Orçamento Atual -->
+      <section class="card">
+        <div class="items-header">
+          <h2 class="section-title">📦 Materiais Estimados do Orçamento</h2>
+        </div>
+
+        <div id="listaMateriaisOrcamento" class="material-list">
+          <div class="empty-msg">Adicione serviços na aba "Orçamento" para gerar a lista de compras automaticamente.</div>
+        </div>
+      </section>
+
+      <button onclick="enviarMateriaisWhatsApp()" class="btn-whatsapp">
+        📲 Enviar Lista de Materiais no WhatsApp
+      </button>
+
+    </div>
+
+  </main>
+
+  <script>
+    const TABELA_SERVICOS_PE = [
+      { servico: "Escavação manual de valas / sapatas", unidade: "m³", valor: 70.00, cat: "outros" },
+      { servico: "Demolição de piso ou revestimento antigo", unidade: "m²", valor: 35.00, cat: "outros" },
+      { servico: "Demolição de parede (alvenaria)", unidade: "m²", valor: 55.00, cat: "outros" },
+      { servico: "Concretagem de fundação / vigas / pilares", unidade: "m³", valor: 180.00, cat: "concreto" },
+      { servico: "Impermeabilização (manta ou argamassa)", unidade: "m²", valor: 30.00, cat: "outros" },
+      { servico: "Levante de parede (tijolo furado / bloco cerâmico)", unidade: "m²", valor: 45.00, cat: "alvenaria" },
+      { servico: "Levante de parede (bloco de concreto)", unidade: "m²", valor: 55.00, cat: "alvenaria_bloco" },
+      { servico: "Montagem de laje pré-moldada", unidade: "m²", valor: 50.00, cat: "laje" },
+      { servico: "Verga e contraverga (portas e janelas)", unidade: "m", valor: 30.00, cat: "outros" },
+      { servico: "Chapisco (interno ou externo)", unidade: "m²", valor: 10.00, cat: "chapisco" },
+      { servico: "Reboco / Emboço interno", unidade: "m²", valor: 35.00, cat: "reboco" },
+      { servico: "Reboco externo (fachada)", unidade: "m²", valor: 45.00, cat: "reboco" },
+      { servico: "Contrapiso (regularização)", unidade: "m²", valor: 38.00, cat: "contrapiso" },
+      { servico: "Calçada de concreto simples", unidade: "m²", valor: 35.00, cat: "contrapiso" },
+      { servico: "Assentamento de piso cerâmico comum", unidade: "m²", valor: 40.00, cat: "piso" },
+      { servico: "Assentamento de porcelanato", unidade: "m²", valor: 70.00, cat: "piso" },
+      { servico: "Revestimento de parede (azulejo / pastilha)", unidade: "m²", valor: 50.00, cat: "azulejo" },
+      { servico: "Assentamento de rodapé", unidade: "m", valor: 15.00, cat: "outros" },
+      { servico: "Assentamento de soleira ou peitoril", unidade: "m", valor: 40.00, cat: "outros" },
+      { servico: "Instalação de pia, tanque ou bancada", unidade: "un", valor: 140.00, cat: "outros" },
+      { servico: "Instalação de vaso sanitário / lavatório", unidade: "un", valor: 90.00, cat: "outros" },
+      { servico: "Madeiramento + telhamento completo", unidade: "m²", valor: 65.00, cat: "outros" },
+      { servico: "Rasgo em parede para tubulação", unidade: "m", valor: 18.00, cat: "outros" },
+      { servico: "Diária de Pedreiro", unidade: "dia", valor: 200.00, cat: "outros" },
+      { servico: "Diária de Ajudante / Servente", unidade: "dia", valor: 110.00, cat: "outros" }
+    ];
+
+    let orcamento = [];
+    let recognition = null;
+    let gravando = false;
+
+    window.onload = () => {
+      const select = document.getElementById("selectServicoBase");
+      TABELA_SERVICOS_PE.forEach((item, index) => {
+        const opt = document.createElement("option");
+        opt.value = index;
+        opt.textContent = `${item.servico} (R$ ${item.valor.toFixed(2).replace(".", ",")} / ${item.unidade})`;
+        select.appendChild(opt);
+      });
+
+      carregarConfig();
+      configurarVoz();
+    };
+
+    // =========================================================================
+    // NAVEGAÇÃO ENTRE ABAS
+    // =========================================================================
+    function mudarAba(aba) {
+      document.getElementById("tabOrcamento").classList.remove("active");
+      document.getElementById("tabMateriais").classList.remove("active");
+      document.getElementById("tabBtnOrcamento").classList.remove("active");
+      document.getElementById("tabBtnMateriais").classList.remove("active");
+
+      if (aba === "orcamento") {
+        document.getElementById("tabOrcamento").classList.add("active");
+        document.getElementById("tabBtnOrcamento").classList.add("active");
+      } else {
+        document.getElementById("tabMateriais").classList.add("active");
+        document.getElementById("tabBtnMateriais").classList.add("active");
+        atualizarMateriaisOrcamento();
+      }
+    }
+
+    // =========================================================================
+    // CONFIGURAÇÕES DO PEDREIRO E CHAVE IA
+    // =========================================================================
+    function toggleConfig() {
+      document.getElementById("configPanel").classList.toggle("show");
+    }
+
+    function salvarConfig() {
+      const nome = document.getElementById("pedreiroNomeInput").value.trim();
+      const tel = document.getElementById("pedreiroTelInput").value.trim();
+      const key = document.getElementById("apiKeyInput").value.trim();
+
+      localStorage.setItem("pedreiro_nome", nome);
+      localStorage.setItem("pedreiro_tel", tel);
+      localStorage.setItem("gemini_api_key", key);
+
+      atualizarCabecalhoProfissional();
+      alert("Dados salvos com sucesso!");
+      toggleConfig();
+    }
+
+    function carregarConfig() {
+      const nome = localStorage.getItem("pedreiro_nome") || "";
+      const tel = localStorage.getItem("pedreiro_tel") || "";
+      const key = localStorage.getItem("gemini_api_key") || "";
+
+      document.getElementById("pedreiroNomeInput").value = nome;
+      document.getElementById("pedreiroTelInput").value = tel;
+      document.getElementById("apiKeyInput").value = key;
+
+      atualizarCabecalhoProfissional();
+    }
+
+    function atualizarCabecalhoProfissional() {
+      const nome = localStorage.getItem("pedreiro_nome");
+      const tel = localStorage.getItem("pedreiro_tel");
+
+      const tituloEl = document.getElementById("headerProfissionalNome");
+      const subEl = document.getElementById("headerProfissionalContato");
+
+      if (nome) {
+        tituloEl.textContent = `🧱 ${nome}`;
+      } else {
+        tituloEl.textContent = "🧱 Orçamento de Obra";
+      }
+
+      if (tel) {
+        subEl.textContent = `📞 WhatsApp: ${tel} • Base PE`;
+      } else {
+        subEl.textContent = "Toque em 'Meus Dados' para fixar seu nome e telefone";
+      }
+    }
+
+    // =========================================================================
+    // RECONHECIMENTO DE VOZ + IA
+    // =========================================================================
+    function configurarVoz() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        document.getElementById("statusVoz").textContent = "⚠️ Seu navegador não suporta voz. Use o Chrome ou digite abaixo.";
+        document.getElementById("btnMic").disabled = true;
+        return;
+      }
+
+      recognition = new SpeechRecognition();
+      recognition.lang = "pt-BR";
+      recognition.continuous = false;
+      recognition.interimResults = false;
+
+      recognition.onstart = () => {
+        gravando = true;
+        document.getElementById("btnMic").classList.add("recording");
+        document.getElementById("micText").textContent = "Ouvindo... Pode falar!";
+        document.getElementById("statusVoz").textContent = "🎙️ Escutando...";
+      };
+
+      recognition.onresult = async (event) => {
+        const textoFalado = event.results[0][0].transcript;
+        document.getElementById("statusVoz").textContent = `Você disse: "${textoFalado}" — Processando...`;
+        await processarTextoVoz(textoFalado);
+      };
+
+      recognition.onerror = (event) => {
+        document.getElementById("statusVoz").textContent = "Erro ao ouvir: " + event.error;
+        pararVisualMic();
+      };
+
+      recognition.onend = () => {
+        pararVisualMic();
+      };
+    }
+
+    function alternarMicrofone() {
+      if (!recognition) return;
+      if (gravando) {
+        recognition.stop();
+      } else {
+        recognition.start();
+      }
+    }
+
+    function pararVisualMic() {
+      gravando = false;
+      document.getElementById("btnMic").classList.remove("recording");
+      document.getElementById("micText").textContent = "Falar Serviços";
+    }
+
+    async function processarTextoVoz(texto) {
+      const apiKey = localStorage.getItem("gemini_api_key");
+
+      if (!apiKey) {
+        processarFallbackLocal(texto);
+        return;
+      }
+
+      const prompt = `
+Você é um assistente de orçamentos de construção civil em Pernambuco.
+Analise a frase dita pelo pedreiro e extraia todos os serviços solicitados.
+Use esta tabela base de preços caso o pedreiro NÃO fale o preço unitário:
+${JSON.stringify(TABELA_SERVICOS_PE)}
+
+Frase do pedreiro: "${texto}"
+
+Responda APENAS com um JSON válido no formato de array, sem crases de markdown, exatamente assim:
+[{"servico": "Nome do serviço", "quantidade": 10, "unidade": "m²", "valor": 35.00}]
+`;
+
+      try {
+        const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key=${apiKey}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: {
+              responseMimeType: "application/json",
+              temperature: 0.1
+            }
+          })
+        });
+
+        const data = await response.json();
+        const jsonText = data.candidates[0].content.parts[0].text;
+        const itensExtraidos = JSON.parse(jsonText);
+
+        itensExtraidos.forEach(item => {
+          orcamento.push({
+            servico: item.servico,
+            quantidade: Number(item.quantidade) || 1,
+            unidade: item.unidade || "un",
+            valor: Number(item.valor) || 0
+          });
+        });
+
+        renderizarOrcamento();
+        document.getElementById("statusVoz").textContent = `✅ Adicionado: "${texto}"`;
+      } catch (erro) {
+        console.error(erro);
+        document.getElementById("statusVoz").textContent = "⚠️ Falha na IA, tentando modo offline...";
+        processarFallbackLocal(texto);
+      }
+    }
+
+    function processarFallbackLocal(texto) {
+      const lower = texto.toLowerCase();
+      const numMatch = lower.match(/(\d+(?:[.,]\d+)?)/);
+      const qtd = numMatch ? parseFloat(numMatch[1].replace(",", ".")) : 1;
+
+      const encontrado = TABELA_SERVICOS_PE.find(item =>
+        lower.includes(item.servico.split(" ")[0].toLowerCase())
+      );
+
+      if (encontrado) {
+        orcamento.push({
+          servico: encontrado.servico,
+          quantidade: qtd,
+          unidade: encontrado.unidade,
+          valor: encontrado.valor
+        });
+        renderizarOrcamento();
+        document.getElementById("statusVoz").textContent = `✅ Adicionado (modo básico): ${qtd} ${encontrado.unidade} de ${encontrado.servico}`;
+      } else {
+        document.getElementById("manualServico").value = texto;
+        document.getElementById("statusVoz").textContent = "⚠️ Configure a Chave IA em 'Meus Dados' para frases complexas, ou complete o valor abaixo.";
+      }
+    }
+
+    // =========================================================================
+    // MANIPULAÇÃO MANUAL E RENDERIZAÇÃO DO ORÇAMENTO
+    // =========================================================================
+    function preencherServicoBase() {
+      const idx = document.getElementById("selectServicoBase").value;
+      if (idx === "") return;
+      const item = TABELA_SERVICOS_PE[idx];
+      document.getElementById("manualServico").value = item.servico;
+      document.getElementById("manualUnidade").value = item.unidade;
+      document.getElementById("manualValor").value = item.valor.toFixed(2);
+      document.getElementById("manualQtd").focus();
+    }
+
+    function adicionarManual() {
+      const servico = document.getElementById("manualServico").value.trim();
+      const quantidade = parseFloat(document.getElementById("manualQtd").value);
+      const unidade = document.getElementById("manualUnidade").value;
+      const valor = parseFloat(document.getElementById("manualValor").value);
+
+      if (!servico || isNaN(quantidade) || isNaN(valor)) {
+        alert("Preencha o nome do serviço, quantidade e valor.");
+        return;
+      }
+
+      orcamento.push({ servico, quantidade, unidade, valor });
+
+      document.getElementById("selectServicoBase").value = "";
+      document.getElementById("manualServico").value = "";
+      document.getElementById("manualQtd").value = "";
+      document.getElementById("manualValor").value = "";
+
+      renderizarOrcamento();
+    }
+
+    function atualizarItem(index, campo, novoValor) {
+      orcamento[index][campo] = parseFloat(novoValor) || 0;
+      renderizarOrcamento();
+    }
+
+    function removerItem(index) {
+      orcamento.splice(index, 1);
+      renderizarOrcamento();
+    }
+
+    function limparTudo() {
+      if (confirm("Deseja apagar todos os itens do orçamento?")) {
+        orcamento = [];
+        renderizarOrcamento();
+      }
+    }
+
+    function renderizarOrcamento() {
+      const container = document.getElementById("listaItens");
+      const totalEl = document.getElementById("valorTotal");
+
+      if (orcamento.length === 0) {
+        container.innerHTML = `<div class="empty-msg">Nenhum serviço adicionado ainda.</div>`;
+        totalEl.textContent = "R$ 0,00";
+        return;
+      }
+
+      let totalGeral = 0;
+      container.innerHTML = "";
+
+      orcamento.forEach((item, idx) => {
+        const subtotal = item.quantidade * item.valor;
+        totalGeral += subtotal;
+
+        const card = document.createElement("div");
+        card.className = "item-card";
+        card.innerHTML = `
+          <div class="item-top">
+            <span class="item-name">${item.servico}</span>
+            <button onclick="removerItem(${idx})" class="btn-remove">✕</button>
+          </div>
+          <div class="item-controls">
+            <div>
+              <span class="field-label">Qtd (${item.unidade})</span>
+              <input type="number" step="0.1" value="${item.quantidade}"
+                     onchange="atualizarItem(${idx}, 'quantidade', this.value)"
+                     class="item-input" />
+            </div>
+            <div>
+              <span class="field-label">Unit. (R$)</span>
+              <input type="number" step="0.50" value="${item.valor}"
+                     onchange="atualizarItem(${idx}, 'valor', this.value)"
+                     class="item-input" />
+            </div>
+            <div class="item-subtotal-box">
+              <span class="field-label">Subtotal</span>
+              <span class="item-subtotal">R$ ${subtotal.toFixed(2).replace(".", ",")}</span>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      totalEl.textContent = `R$ ${totalGeral.toFixed(2).replace(".", ",")}`;
+    }
+
+    // =========================================================================
+    // CÁLCULO DE MATERIAIS DE CONSTRUÇÃO
+    // =========================================================================
+    function detectarCategoriaServico(nomeServico) {
+      const s = nomeServico.toLowerCase();
+      if (s.includes("bloco de concreto")) return "alvenaria_bloco";
+      if (s.includes("parede") || s.includes("tijolo") || s.includes("alvenaria") || s.includes("levante")) return "alvenaria";
+      if (s.includes("chapisco")) return "chapisco";
+      if (s.includes("reboco") || s.includes("emboço") || s.includes("emboco")) return "reboco";
+      if (s.includes("contrapiso") || s.includes("calçada") || s.includes("calcada")) return "contrapiso";
+      if (s.includes("porcelanato") || s.includes("piso") || s.includes("cerâmico") || s.includes("ceramico")) return "piso";
+      if (s.includes("azulejo") || s.includes("revestimento") || s.includes("pastilha")) return "azulejo";
+      if (s.includes("concretagem") || s.includes("concreto")) return "concreto";
+      return "outros";
+    }
+
+    function calcularConsumoPorTipo(tipo, qtd) {
+      // Retorna objeto com quantidades estimadas (já com margem de perda ~10%)
+      const res = {
+        tijolo8: 0,
+        blocoConcreto: 0,
+        cimentoSacos50kg: 0,
+        areiaM3: 0,
+        britaM3: 0,
+        argamassaSacos20kg: 0,
+        rejunteKg: 0,
+        revestimentoM2: 0
+      };
+
+      if (tipo === "alvenaria") {
+        // ~28 tijolos 8 furos (9x19x19) por m² + 10% perda = ~31 tijolos/m²
+        res.tijolo8 = Math.ceil(qtd * 31);
+        res.cimentoSacos50kg += (qtd * 0.12); // ~6kg/m²
+        res.areiaM3 += (qtd * 0.022);
+      } else if (tipo === "alvenaria_bloco") {
+        // 12,5 blocos (19x19x39) por m² + 10% = ~14 blocos/m²
+        res.blocoConcreto = Math.ceil(qtd * 14);
+        res.cimentoSacos50kg += (qtd * 0.14);
+        res.areiaM3 += (qtd * 0.025);
+      } else if (tipo === "chapisco") {
+        res.cimentoSacos50kg += (qtd * 0.06); // ~3kg/m²
+        res.areiaM3 += (qtd * 0.008);
+      } else if (tipo === "reboco") {
+        // Espessura média 2cm: ~8kg cimento/m²
+        res.cimentoSacos50kg += (qtd * 0.16);
+        res.areiaM3 += (qtd * 0.025);
+      } else if (tipo === "contrapiso") {
+        // Espessura média 4cm: ~14kg cimento/m²
+        res.cimentoSacos50kg += (qtd * 0.28);
+        res.areiaM3 += (qtd * 0.045);
+      } else if (tipo === "piso" || tipo === "azulejo") {
+        // +10% de recorte/perda no piso, 1 saco argamassa 20kg rende ~4m²
+        res.revestimentoM2 += (qtd * 1.10);
+        res.argamassaSacos20kg += Math.ceil(qtd / 4);
+        res.rejunteKg += Math.ceil(qtd * 0.4);
+      } else if (tipo === "concreto") {
+        // Traço estrutural padrão por m³: ~7 sacos cimento, 0.55m³ areia, 0.85m³ brita
+        res.cimentoSacos50kg += (qtd * 7);
+        res.areiaM3 += (qtd * 0.55);
+        res.britaM3 += (qtd * 0.85);
+      }
+
+      return res;
+    }
+
+    function renderizarListaMateriais(totais, containerId) {
+      const container = document.getElementById(containerId);
+      const linhas = [];
+
+      if (totais.tijolo8 > 0) {
+        linhas.push({
+          nome: "Tijolo Cerâmico 8 Furos",
+          desc: "Estimativa com 10% de quebra",
+          qtd: `${totais.tijolo8} un`
+        });
+      }
+      if (totais.blocoConcreto > 0) {
+        linhas.push({
+          nome: "Bloco de Concreto (19x19x39)",
+          desc: "Estimativa com 10% de perda",
+          qtd: `${totais.blocoConcreto} un`
+        });
+      }
+      if (totais.cimentoSacos50kg > 0) {
+        const sacos = Math.ceil(totais.cimentoSacos50kg);
+        linhas.push({
+          nome: "Cimento Portland (Saco 50kg)",
+          desc: "Para argamassa / concreto",
+          qtd: `${sacos} ${sacos === 1 ? "saco" : "sacos"}`
+        });
+      }
+      if (totais.areiaM3 > 0) {
+        const areiaArred = (Math.ceil(totais.areiaM3 * 2) / 2).toFixed(1).replace(".", ",");
+        linhas.push({
+          nome: "Areia Média / Lavada",
+          desc: `Exato: ${totais.areiaM3.toFixed(2).replace(".", ",")} m³`,
+          qtd: `${areiaArred} m³`
+        });
+      }
+      if (totais.britaM3 > 0) {
+        const britaArred = (Math.ceil(totais.britaM3 * 2) / 2).toFixed(1).replace(".", ",");
+        linhas.push({
+          nome: "Brita (Pedra Britada)",
+          desc: `Exato: ${totais.britaM3.toFixed(2).replace(".", ",")} m³`,
+          qtd: `${britaArred} m³`
+        });
+      }
+      if (totais.revestimentoM2 > 0) {
+        linhas.push({
+          nome: "Piso / Azulejo / Porcelanato",
+          desc: "Já incluindo +10% para recortes",
+          qtd: `${totais.revestimentoM2.toFixed(1).replace(".", ",")} m²`
+        });
+      }
+      if (totais.argamassaSacos20kg > 0) {
+        linhas.push({
+          nome: "Argamassa Colante (Saco 20kg)",
+          desc: "Rendimento médio 4 m² por saco",
+          qtd: `${totais.argamassaSacos20kg} ${totais.argamassaSacos20kg === 1 ? "saco" : "sacos"}`
+        });
+      }
+      if (totais.rejunteKg > 0) {
+        linhas.push({
+          nome: "Rejunte",
+          desc: "Estimativa para juntas padrão",
+          qtd: `${totais.rejunteKg} kg`
+        });
+      }
+
+      if (linhas.length === 0) {
+        container.innerHTML = `<div class="empty-msg">Nenhum material calculável encontrado nos itens atuais (ex: diárias ou demolições não consomem material bruto).</div>`;
+        return linhas;
+      }
+
+      container.innerHTML = `<div class="material-list">` + linhas.map(l => `
+        <div class="material-row">
+          <div>
+            <div class="material-name">${l.nome}</div>
+            <div class="material-desc">${l.desc}</div>
+          </div>
+          <div class="material-qty">${l.qtd}</div>
+        </div>
+      `).join("") + `</div>`;
+
+      return linhas;
+    }
+
+    function somarMateriaisDoOrcamento() {
+      const acumulado = {
+        tijolo8: 0,
+        blocoConcreto: 0,
+        cimentoSacos50kg: 0,
+        areiaM3: 0,
+        britaM3: 0,
+        argamassaSacos20kg: 0,
+        rejunteKg: 0,
+        revestimentoM2: 0
+      };
+
+      orcamento.forEach(item => {
+        const cat = detectarCategoriaServico(item.servico);
+        const parcial = calcularConsumoPorTipo(cat, item.quantidade);
+        Object.keys(acumulado).forEach(k => {
+          acumulado[k] += parcial[k];
+        });
+      });
+
+      return acumulado;
+    }
+
+    function atualizarMateriaisOrcamento() {
+      const totais = somarMateriaisDoOrcamento();
+      renderizarListaMateriais(totais, "listaMateriaisOrcamento");
+    }
+
+    function calcularMaterialAvulso() {
+      const tipo = document.getElementById("calcTipoServico").value;
+      const metragem = parseFloat(document.getElementById("calcMetragem").value);
+
+      if (isNaN(metragem) || metragem <= 0) {
+        alert("Digite uma metragem válida (ex: 25).");
+        return;
+      }
+
+      const totais = calcularConsumoPorTipo(tipo, metragem);
+      renderizarListaMateriais(totais, "resultadoAvulso");
+    }
+
+    // =========================================================================
+    // EXPORTAR PARA WHATSAPP (ORÇAMENTO E LISTA DE MATERIAIS)
+    // =========================================================================
+    function montarCabecalhoWhatsApp() {
+      const pedreiroNome = localStorage.getItem("pedreiro_nome");
+      const pedreiroTel = localStorage.getItem("pedreiro_tel");
+      const cliente = document.getElementById("clienteNome").value.trim() || "Cliente";
+      const local = document.getElementById("clienteLocal").value.trim();
+      const dataHoje = new Date().toLocaleDateString("pt-BR");
+
+      let cab = "";
+      if (pedreiroNome) cab += `👷 *${pedreiroNome.toUpperCase()}*\n`;
+      if (pedreiroTel) cab += `📞 Contato: ${pedreiroTel}\n`;
+      if (pedreiroNome || pedreiroTel) cab += `==============================\n`;
+
+      cab += `📅 Data: ${dataHoje}\n`;
+      cab += `👤 Cliente: ${cliente}\n`;
+      if (local) cab += `📍 Local: ${local}\n`;
+      cab += `------------------------------\n\n`;
+      return cab;
+    }
+
+    function enviarWhatsApp() {
+      if (orcamento.length === 0) {
+        alert("Adicione pelo menos um serviço antes de enviar.");
+        return;
+      }
+
+      let texto = `*ORÇAMENTO DE MÃO DE OBRA*\n`;
+      texto += montarCabecalhoWhatsApp();
+
+      let total = 0;
+      orcamento.forEach((item, i) => {
+        const sub = item.quantidade * item.valor;
+        total += sub;
+        texto += `*${i + 1}. ${item.servico}*\n`;
+        texto += `   ${item.quantidade} ${item.unidade} x R$ ${item.valor.toFixed(2).replace(".", ",")} = *R$ ${sub.toFixed(2).replace(".", ",")}*\n\n`;
+      });
+
+      texto += `------------------------------\n`;
+      texto += `💰 *TOTAL GERAL: R$ ${total.toFixed(2).replace(".", ",")}*\n`;
+      texto += `_Obs: Orçamento referente apenas à mão de obra._`;
+
+      const url = `https://wa.me/?text=${encodeURIComponent(texto)}`;
+      window.open(url, "_blank");
+    }
+
+    function enviarMateriaisWhatsApp() {
+      const totais = somarMateriaisDoOrcamento();
+      const linhas = renderizarListaMateriais(totais, "listaMateriaisOrcamento");
+
+      if (linhas.length === 0) {
+        alert("Adicione serviços ao orçamento primeiro para gerar a lista de materiais.");
+        return;
+      }
+
+      let texto = `*LISTA ESTIMADA DE MATERIAIS*\n`;
+      texto += montarCabecalhoWhatsApp();
+
+      linhas.forEach(l => {
+        texto += `▪️ *${l.nome}:* ${l.qtd}\n`;
+      });
+
+      texto += `\n------------------------------\n`;
+      texto += `_Obs: Quantidades estimadas com 10% de margem de segurança._`;
+
+      const url = `https://wa.me/?text=${encodeURIComponent(texto)}`;
+      window.open(url, "_blank");
+    }
+  </script>
+</body>
+</html>
